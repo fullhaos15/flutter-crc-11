@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../components/empty_view.dart';
-import '../../../components/error_view.dart';
-import '../../../components/loading_view.dart';
-import '../bloc/favorites_cubit.dart';
-import '../bloc/product_bloc.dart';
-import '../widgets/product_card.dart';
+import 'package:clean_shop/components/empty_view.dart';
+import 'package:clean_shop/components/error_view.dart';
+import 'package:clean_shop/components/loading_view.dart';
+import 'package:clean_shop/src/presentation/bloc/favorites/favorites_cubit.dart';
+import 'package:clean_shop/src/presentation/bloc/products/product_bloc.dart';
+import 'package:clean_shop/src/presentation/widgets/product_card.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});

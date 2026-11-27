@@ -1,5 +1,5 @@
-import '../../../models/product_model.dart';
-import '../../domain/entities/product.dart';
+import 'package:clean_shop/models/product_model.dart';
+import 'package:clean_shop/src/domain/entities/product.dart';
 
 extension ProductModelMapper on ProductModel {
   Product toEntity({bool isFavorite = false}) {

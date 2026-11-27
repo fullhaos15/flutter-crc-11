@@ -1,34 +1,8 @@
-import 'package:equatable/equatable.dart';
-
-/// Иерархия ошибок, которую видят Domain и Presentation.
-/// Технические исключения наружу не выходят.
-abstract class Failure extends Equatable {
-  const Failure();
-
-  @override
-  List<Object?> get props => [];
-}
-
-class NetworkFailure extends Failure {
-  const NetworkFailure();
-}
-
-class ServerFailure extends Failure {
-  const ServerFailure();
-}
-
-class UnauthorizedFailure extends Failure {
-  const UnauthorizedFailure();
-}
-
-class ValidationFailure extends Failure {
-  const ValidationFailure();
-}
-
-class CacheFailure extends Failure {
-  const CacheFailure();
-}
-
-class UnknownFailure extends Failure {
-  const UnknownFailure();
-}
+// Единая точка входа: остальной код импортирует только этот файл.
+export 'failures/cache_failure.dart';
+export 'failures/failure.dart';
+export 'failures/network_failure.dart';
+export 'failures/server_failure.dart';
+export 'failures/unauthorized_failure.dart';
+export 'failures/unknown_failure.dart';
+export 'failures/validation_failure.dart';

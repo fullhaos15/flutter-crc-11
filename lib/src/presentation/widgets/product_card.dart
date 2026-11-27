@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/entities/product.dart';
+import 'package:clean_shop/src/domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({

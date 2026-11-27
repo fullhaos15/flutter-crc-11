@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/product.dart';
-import '../../domain/usecases/get_products_usecase.dart';
-import '../../domain/usecases/toggle_favorite_usecase.dart';
-import 'failure_message.dart';
+import 'package:clean_shop/src/domain/entities/product.dart';
+import 'package:clean_shop/src/domain/usecases/get_products_usecase.dart';
+import 'package:clean_shop/src/domain/usecases/toggle_favorite_usecase.dart';
+import 'package:clean_shop/src/presentation/bloc/failure_message.dart';
 
 part 'product_event.dart';
 part 'product_state.dart';

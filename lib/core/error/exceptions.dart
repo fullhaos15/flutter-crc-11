@@ -1,35 +1,8 @@
-/// Исключения Data Layer. Бросаются в RestClient / DataSource
-/// и превращаются в Failure внутри Repository (см. error_handler.dart).
-abstract class AppException implements Exception {
-  const AppException();
-}
-
-/// Нет интернета, таймаут, обрыв соединения.
-class NetworkException extends AppException {
-  const NetworkException();
-}
-
-/// Ответ сервера 5xx.
-class ServerException extends AppException {
-  const ServerException();
-}
-
-/// Ответ сервера 401 / 403.
-class UnauthorizedException extends AppException {
-  const UnauthorizedException();
-}
-
-/// Ответ сервера 400 (и другие 4xx, кроме 401/403).
-class ValidationException extends AppException {
-  const ValidationException();
-}
-
-/// Ошибка локального хранилища.
-class CacheException extends AppException {
-  const CacheException();
-}
-
-/// Всё остальное.
-class UnknownException extends AppException {
-  const UnknownException();
-}
+// Единая точка входа: остальной код импортирует только этот файл.
+export 'exceptions/app_exception.dart';
+export 'exceptions/cache_exception.dart';
+export 'exceptions/network_exception.dart';
+export 'exceptions/server_exception.dart';
+export 'exceptions/unauthorized_exception.dart';
+export 'exceptions/unknown_exception.dart';
+export 'exceptions/validation_exception.dart';

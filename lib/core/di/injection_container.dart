@@ -2,22 +2,24 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../constants/api_constants.dart';
-import '../../src/data/datasources/product_local_datasource.dart';
-import '../../src/data/datasources/product_remote_datasource.dart';
-import '../../src/data/repositories/product_repository_impl.dart';
-import '../../src/domain/repositories/product_repository.dart';
-import '../../src/domain/usecases/get_favorites_usecase.dart';
-import '../../src/domain/usecases/get_products_usecase.dart';
-import '../../src/domain/usecases/toggle_favorite_usecase.dart';
-import '../../src/presentation/bloc/favorites_cubit.dart';
-import '../../src/presentation/bloc/product_bloc.dart';
-import '../rest_client/rest_client.dart';
+import 'package:clean_shop/constants/api_constants.dart';
+import 'package:clean_shop/core/rest_client/rest_client.dart';
+import 'package:clean_shop/src/data/datasources/favorites_local_datasource.dart';
+import 'package:clean_shop/src/data/datasources/product_remote_datasource.dart';
+import 'package:clean_shop/src/data/repositories/favorites_repository_impl.dart';
+import 'package:clean_shop/src/data/repositories/product_repository_impl.dart';
+import 'package:clean_shop/src/domain/repositories/favorites_repository.dart';
+import 'package:clean_shop/src/domain/repositories/product_repository.dart';
+import 'package:clean_shop/src/domain/usecases/get_favorites_usecase.dart';
+import 'package:clean_shop/src/domain/usecases/get_products_usecase.dart';
+import 'package:clean_shop/src/domain/usecases/toggle_favorite_usecase.dart';
+import 'package:clean_shop/src/presentation/bloc/favorites/favorites_cubit.dart';
+import 'package:clean_shop/src/presentation/bloc/products/product_bloc.dart';
 
 final getIt = GetIt.instance;
 
 /// Порядок регистрации: внешние зависимости → core → data sources →
-/// repository → use cases → bloc/cubit.
+/// repositories → use cases → bloc/cubit.
 Future<void> configureDependencies() async {
   // External
   final prefs = await SharedPreferences.getInstance();
@@ -39,22 +41,31 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<ProductRemoteDataSource>(
     () => ProductRemoteDataSourceImpl(getIt<RestClient>()),
   );
-  getIt.registerLazySingleton<ProductLocalDataSource>(
-    () => ProductLocalDataSourceImpl(getIt<SharedPreferences>()),
+  getIt.registerLazySingleton<FavoritesLocalDataSource>(
+    () => FavoritesLocalDataSourceImpl(getIt<SharedPreferences>()),
   );
 
-  // Repository
+  // Repositories
   getIt.registerLazySingleton<ProductRepository>(
-    () => ProductRepositoryImpl(
-      remoteDataSource: getIt<ProductRemoteDataSource>(),
-      localDataSource: getIt<ProductLocalDataSource>(),
-    ),
+    () => ProductRepositoryImpl(getIt<ProductRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<FavoritesRepository>(
+    () => FavoritesRepositoryImpl(getIt<FavoritesLocalDataSource>()),
   );
 
   // Use cases
-  getIt.registerFactory(() => GetProductsUseCase(getIt<ProductRepository>()));
-  getIt.registerFactory(() => GetFavoritesUseCase(getIt<ProductRepository>()));
-  getIt.registerFactory(() => ToggleFavoriteUseCase(getIt<ProductRepository>()));
+  getIt.registerFactory(
+    () => GetProductsUseCase(
+      productRepository: getIt<ProductRepository>(),
+      favoritesRepository: getIt<FavoritesRepository>(),
+    ),
+  );
+  getIt.registerFactory(
+    () => GetFavoritesUseCase(getIt<FavoritesRepository>()),
+  );
+  getIt.registerFactory(
+    () => ToggleFavoriteUseCase(getIt<FavoritesRepository>()),
+  );
 
   // Presentation
   getIt.registerFactory(

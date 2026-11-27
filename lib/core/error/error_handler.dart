@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 
-import 'exceptions.dart';
-import 'failures.dart';
+import 'package:clean_shop/core/error/exceptions.dart';
+import 'package:clean_shop/core/error/failures.dart';
 
 /// Единая точка превращения исключений Data Layer в Failure.
 /// Все Repository оборачивают обращения к DataSource в этот метод.

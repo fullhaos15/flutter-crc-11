@@ -1,7 +1,7 @@
-import '../../../constants/api_constants.dart';
-import '../../../core/error/exceptions.dart';
-import '../../../core/rest_client/rest_client.dart';
-import '../../../models/product_model.dart';
+import 'package:clean_shop/constants/api_constants.dart';
+import 'package:clean_shop/core/error/exceptions.dart';
+import 'package:clean_shop/core/rest_client/rest_client.dart';
+import 'package:clean_shop/models/product_model.dart';
 
 abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getProducts();

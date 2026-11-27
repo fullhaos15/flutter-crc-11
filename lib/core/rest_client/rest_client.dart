@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
-import '../error/exceptions.dart';
+import 'package:clean_shop/core/error/exceptions.dart';
 
 /// Обёртка над Dio. Знает про HTTP и превращает DioException
 /// в собственные исключения. Больше никто Dio не использует.

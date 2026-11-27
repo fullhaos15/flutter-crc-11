@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 
-import '../error/failures.dart';
+import 'package:clean_shop/core/error/failures.dart';
 
 /// Базовый контракт UseCase: одно бизнес-действие.
 abstract class UseCase<Type, Params> {

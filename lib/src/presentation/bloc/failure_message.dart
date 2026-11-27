@@ -1,4 +1,4 @@
-import '../../../core/error/failures.dart';
+import 'package:clean_shop/core/error/failures.dart';
 
 /// Человекочитаемые сообщения. Технический текст исключений
 /// пользователю никогда не показывается.

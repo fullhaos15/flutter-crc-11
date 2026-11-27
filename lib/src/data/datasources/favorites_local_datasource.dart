@@ -2,18 +2,18 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../constants/storage_keys.dart';
-import '../../../core/error/exceptions.dart';
-import '../../../models/product_model.dart';
+import 'package:clean_shop/constants/storage_keys.dart';
+import 'package:clean_shop/core/error/exceptions.dart';
+import 'package:clean_shop/models/product_model.dart';
 
-abstract class ProductLocalDataSource {
+abstract class FavoritesLocalDataSource {
   Future<List<ProductModel>> getFavorites();
   Future<void> addFavorite(ProductModel product);
   Future<void> removeFavorite(int id);
 }
 
-class ProductLocalDataSourceImpl implements ProductLocalDataSource {
-  ProductLocalDataSourceImpl(this.prefs);
+class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
+  FavoritesLocalDataSourceImpl(this.prefs);
 
   final SharedPreferences prefs;
 
@@ -22,7 +22,8 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
     try {
       final raw = prefs.getStringList(StorageKeys.favoriteProducts) ?? [];
       return raw
-          .map((s) => ProductModel.fromJson(jsonDecode(s) as Map<String, dynamic>))
+          .map((s) =>
+              ProductModel.fromJson(jsonDecode(s) as Map<String, dynamic>))
           .toList();
     } catch (_) {
       throw const CacheException();

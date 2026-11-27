@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'favorites_page.dart';
-import 'products_page.dart';
+import 'package:clean_shop/src/presentation/pages/favorites_page.dart';
+import 'package:clean_shop/src/presentation/pages/products_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
